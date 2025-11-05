@@ -21,17 +21,42 @@
 * Alternatively, you could direct the content in - to the standard output by using ``cat < [FILE]``.
 
 ### Level 2-> Level 3
-* Password: MNk8KNH3Usiio41PRUEoDFPqfxLPlSmx
+* Password of Level 3: MNk8KNH3Usiio41PRUEoDFPqfxLPlSmx
 * Command: ``cat ./"--spaces in this filename--"`` or ``cat < "--spaces in this filename--"``
 * This level consists of a file with spaces as well as multiple hyphens. For the cat command to interpret it correctly, the filename should be wrapped inside "". Hence the command is of the format ``cat ./"[FILE]"`` or ``cat < "[FILE]"``.
 
 ### Level 3 -> Level 4
-* Password: 2WmrDFRmJIq3IPxneAaMGhap0pFhF3NJ
+* Password of Level 4: 2WmrDFRmJIq3IPxneAaMGhap0pFhF3NJ
 * Commands: 
 	* ``ls`` : To list the contents
 	* ``cd inhere``: To change directory to inhere
 	* ``ls -a``: To show all files and folders including the hidden ones
 	* ``cat ...Hiding-From-You``: To get the password
 * This level is about how to view hidden files. The command is ``ls -a``, which shows all the contents inside the current directory.
+
+### Level 4 -> Level 5
+* Password of Level 5: 4oQYVPkxZOOEOO5pTW81FB8j8lxXGUQw
+* Commands:
+	* ``ls``: To list the contents
+	* ``cd inhere``: To change directory to inhere
+	* ``ls``: To see the contents again
+	* ``find . -type f -exec file {} + | grep "text"``: To get the password
+* The level asks us to find the password which is stored in the only **human-readable** file in the inhere directory.
+* If a file is human readable, it is a text file. Therefore, ``find . -type f -exec file {} + | grep "text"`` implies:
+	* ``find .``: In the current directory, find,
+	* ``-type f``: Only consider regular files,
+	* ``-exec file {} +``: Execute the ``file`` command on all files at once (substitutes one or more filenames inside ``{}``,  and ``+`` includes a batch of files at a time)
+	* ``grep "text"``: Print the file name that has file type as text
+
+### Level 5 -> Level 6
+* Password of Level 6: HWasnPhtq9AVKe0dmk45nxy20cvUa6EG
+* Commands:
+	* ``find . -type f -size 1033c -exec file {} + ! -executable``: Find the file as per given conditions
+	* ``cat ./inhere/maybehere07/.file2``: To get password
+* This level gives us some conditions about the file that contains the password. Hence, we use the following:
+	* ``find . -type f -exec file {} +``: To check human readable files
+	* ``-size 1033c``: To check files of size 1033 bytes
+	* ``! -executable``: To check files that are non executable 
+* We write ``-size 1033c`` before ``-exec file {} +`` as the ``file`` command is a repeating action, and ``! -executable`` in the last as it contains a negation symbol in the front and we don't want that to affect the whole command.
 
 
