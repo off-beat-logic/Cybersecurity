@@ -59,4 +59,23 @@
 	* ``! -executable``: To check files that are non executable 
 * We write ``-size 1033c`` before ``-exec file {} +`` as the ``file`` command is a repeating action, and ``! -executable`` in the last as it contains a negation symbol in the front and we don't want that to affect the whole command.
 
+### Level 6 -> Level 7
+* Password of Level 7: morbNTDkSW6jIlUc0ymOdMaLnOlFVAaj
+* Commands:
+	* ``find / -user bandit7 -group bandit6 -size 33c 2>/dev/null``: Fetches the password file
+	* ``cat /var/lib/dpkg/info/bandit7.password``: Gives the password
+* This level introduces us to file ownership, and printing desired output in a graceful manner. ``2>/dev/null`` 2 stands for stderr, /dev/null is a special virtual device file in Linux that acts like a black hole. This means that all the error messages are directed to this virtual device, instead of the console. 
+* ``find /`` searches everywhere.
+
+### Level 7 -> Level 8
+* Password of Level 8: dfwvzFQi4mU0wfNbFOe9RoWskMLg7eEc
+* Command: ``cat data.txt | grep "millionth"`` or ``grep "millionth" data.txt``
+* ``grep [PATTERN] [FILE]`` is used to search for a pattern in the given file. 
+
+### Level 8 -> Level 9
+* Password of Level 9: 4CKMh1JI91bUIZZPXDqGanal4xvAg0JM
+* Command: ``sort data.txt | uniq -u``
+* We know that the password of level 9 occurs only once in data.txt file, which implies there are many repeated lines in it.
+* So, we use ``uniq`` to omit repeated lines along with ``-u`` flag to print the unique line. However, ``uniq`` expects repeating lines to be next to each other, hence the data must be sorted first. Hence we pipe the command ``sort data.txt`` along with ``uniq -u`` to get the password.
+
 
