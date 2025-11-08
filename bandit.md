@@ -78,4 +78,40 @@
 * We know that the password of level 9 occurs only once in data.txt file, which implies there are many repeated lines in it.
 * So, we use ``uniq`` to omit repeated lines along with ``-u`` flag to print the unique line. However, ``uniq`` expects repeating lines to be next to each other, hence the data must be sorted first. Hence we pipe the command ``sort data.txt`` along with ``uniq -u`` to get the password.
 
+### Level 9 -> Level 10
+* Password of Level 10: FGUW5ilLVJrxX9kMYMmlN4MgbpfMiqey
+* Command: ``strings data.txt | grep "====="``
+* The password is said to be a human readable *string* preceded by '=' characters. ``grep`` alone does not work as data.txt contains binary data which is not printable.
+* To print the printable characters of a file, we use ``strings [FILE]``. Since the password is preceded by  several '=' characters, we pipe in ``grep "====="``.
+
+### Level 10 -> Level 11
+* Password of Level 11: dtR173fZKb0RRsDFSGsg2RWnpNVj3qRr
+* Command: ``base64 -d data.txt``
+* The password is said to be base64 encoded. So, we use ``base64 -d [FILE]`` to decode the file contents.
+
+### Level 11 -> Level 12
+* Password of Level 12: 7x16WNeHIi5YkIhWsfFIqoognUTyj9Q4
+* Command: ``cat data.txt | tr [A-Za-z] [N-ZA-Mn-za-m]``
+* The password is rotated by 13 positions so to translate it to we use ``tr [STRING1] [STRING2]`` where ``[STRING1]`` is the string we want to translate from, to ``[STRING2]``.
+
+### Level 12 -> Level 13
+* Password of Level 13: FO5dwFsc0cbaIiH0h8J2eUks2vdTDwAn
+* Commands:
+	* ``xxd -r data.txt > output``: To revert hexdump and store to a file
+	* ``file output``: To find the type of file
+	* ``mv output output.<ext>``: Rename the file as per file type so as to use the correct tool to unzip
+	* ``gunzip [FILE].gz/ bunzip [FILE].bz / tar --extract -f [FILE].tar``: Unzip as per the extension
+	* Repeat the above processes until you see ASCII text
+	
+### Level 13 -> Level 14
+* Password of Level 14: MU4VWeTyJk8ROof1qqmcBPaLh7lDCPvS
+* Commands:
+	* ``ls``: To view contents of that directory
+	* ``cat sshkey.private``: To print the content of sshkey.private onto the terminal
+	* Copy the contents and ``exit``
+	* Create a file ``nano sshkey.private`` and paste the contents
+	* ``chmod 700 sshkey.private``: To give read, write and execute permissions only for the user bandit14
+	* ``ssh -i sshkey.private bandit14@bandit.labs.overthewire.org -p 2220``: To login to bandit14
+	* ``cat /etc/bandit_pass/bandit14``: To print the password onto the terminal
+	
 
