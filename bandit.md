@@ -114,4 +114,5 @@
 	* ``ssh -i sshkey.private bandit14@bandit.labs.overthewire.org -p 2220``: To login to bandit14
 	* ``cat /etc/bandit_pass/bandit14``: To print the password onto the terminal
 	
+The secret key is: <span style="color: transparent; text-shadow: 0 0 5px #000;">MySecretValue123</span>
 
