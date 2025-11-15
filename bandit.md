@@ -104,7 +104,7 @@
 	* Repeat the above processes until you see ASCII text
 	
 ### Level 13 -> Level 14
-* Password of Level 14: MU4VWeTyJk8ROof1qqmcBPaLh7lDCPvS
+* Password of Level 14: MU4VWeTyJk8ROof1qqmcBPaLh7lDCPvS (We don't get the password here)
 * Commands:
 	* ``ls``: To view contents of that directory
 	* ``cat sshkey.private``: To print the content of sshkey.private onto the terminal
@@ -114,4 +114,27 @@
 	* ``ssh -i sshkey.private bandit14@bandit.labs.overthewire.org -p 2220``: To login to bandit14
 	* ``cat /etc/bandit_pass/bandit14``: To print the password onto the terminal
 	
+### Level 14 -> Level 15
+* Password of Level 15: 8xCjnmgoKbGLhHFAZlGE5Tmu4M2tKJQo
+* Command: ``telnet -a localhost 30000``
+* The telnet command is used to communicate with another host using the TELNET  protocol.
+* General format is ``telnet [options ...] [host [port]]``.
+* ``-a`` option is used to attempt automatic login.
+* When the command is entered, telnet tries to connect to the localhost on port 30000. Once connected, we can submit the current level's password and obtain the password for the next level.
+
+### Level 15 -> Level 16
+* Password of Level 16: kSkvUpMQ7lBYyCM4GBPvCvT1BfWRy0Dx
+* Command: ``openssl s_client -connect localhost:30001``
+* This command implements a generic SSL/TLS client which connects to a remote host using SSL/TLS.
+* General format: ``openssl s_client -connect host:port``
+
+### Level 16 -> Level 17
+* Password of Level 17: EReVavePLFHtFlFsjn3hyzMlvSuSAcRD (We don't get the password here)
+* Commands:
+	* ``nmap -sV -p 31000-32000 localhost``: Scans for open ports in the range 31000 to 32000, and give their service/version info
+	* ``openssl s_client -connect localhost:31790 -ign_eof``: Gives the Private RSA key of the next level, save this key as done for Level 13.
+* ``-sV`` detects service/version info
+* ``-p port1-port2``: scans ports from port1 to port2
+* ``-ign_eof``: Inhibit  shutting down the connection when end of file is reached in the input
+
 
