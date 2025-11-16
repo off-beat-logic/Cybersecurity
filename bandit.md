@@ -137,4 +137,20 @@
 * ``-p port1-port2``: scans ports from port1 to port2
 * ``-ign_eof``: Inhibit  shutting down the connection when end of file is reached in the input
 
+### Level 17 -> Level 18
+* Password of Level 18: x2gLTTjFwMOhQ8oWNbMN362QKxfRqGlO
+* Command: ``diff passwords.new passwords.old``
+* ``diff`` compare files line by line.
+* ``diff FILE1 FILE2`` outputs the lines that are different in FILE1 and FILE2.
+* ``<`` lines from FILE1
+* ``>`` lines from FILE2
+
+### Level 18 -> Level 19
+* Password of Level 19: cGWpMaKXVwDUNgPAVJbWYuGHVn9zl3j8
+* Commands:
+	* ``ssh bandit18@bandit.labs.overthewire.org -p 2220 ls``
+	* ``ssh bandit18@bandit.labs.overthewire.org -p 2220 cat readme``
+* When we try to login normally, we get kicked out instantly. To avoid this we pass the required commands along with the SSH command.
+* SSH allows remote execution of commands by adding commands after the SSH command.
+
 
