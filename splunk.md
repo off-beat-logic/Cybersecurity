@@ -3,9 +3,11 @@
 ## Log Analysis
 
 * First we need to view the logs
+
 ![Search and reporting tab in Splunk](./search_and_report_splunk.png)
 
 * Search query and results
+
 ![Splunk Layout](./familiarising_log_analysis.png)
 
 	1. **Search query**: This query retrieves all events from the ``main`` index that were tagged with the custom source type ``web_traffic``. This marks the beginning of the investigation.
