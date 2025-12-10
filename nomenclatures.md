@@ -6,6 +6,8 @@
 * ICMP - Internet Control Message Protocol
 * DNS - Domain Name System
 * SSH - Secure Shell
+* IMAP - Internet Message Access Protocol
+* HTTP - Hyper Text Transfer Protocol
 
 # GK
 
