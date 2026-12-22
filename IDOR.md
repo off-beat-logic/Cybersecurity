@@ -8,6 +8,8 @@
 * **Authentication**: Verification of one's identity (Username and password).
 * **Authorization**: Defines the access permissions a person has (Whether a person is allowed to view admin page).
 
+* **Enumeration**: Trying every number in turn starting from 1.
+
 ## Privilege Escalation Types
 
 * **Vertical privilege escalation**: Gaining access to more features (Normal user **gaining access to admin privileges**).
